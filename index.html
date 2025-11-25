@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alziya Hyder - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffc0e1 0%, #b3d9ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            animation: gradientShift 10s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background: linear-gradient(135deg, #ffc0e1 0%, #b3d9ff 100%);
+            }
+            50% {
+                background: linear-gradient(135deg, #ffdbeb 0%, #d4ecff 100%);
+            }
+        }
+
+        /* Floating Programming Logos */
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .icon {
+            position: absolute;
+            font-size: 50px;
+            font-weight: bold;
+            opacity: 0.4;
+            animation: flyAcross 20s infinite linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        /* Different animation delays and paths for each icon */
+        .icon:nth-child(1) { 
+            left: -100px; 
+            top: 10%; 
+            animation-delay: 0s;
+            color: #ff6b9d;
+        }
+        .icon:nth-child(2) { 
+            left: -100px; 
+            top: 25%; 
+            animation-delay: 3s;
+            color: #5eb3d6;
+        }
+        .icon:nth-child(3) { 
+            left: -100px; 
+            top: 40%; 
+            animation-delay: 6s;
+            color: #ff8fab;
+        }
+        .icon:nth-child(4) { 
+            left: -100px; 
+            top: 55%; 
+            animation-delay: 9s;
+            color: #7bc8e8;
+        }
+        .icon:nth-child(5) { 
+            left: -100px; 
+            top: 70%; 
+            animation-delay: 12s;
+            color: #ffa5c3;
+        }
+        .icon:nth-child(6) { 
+            left: -100px; 
+            top: 85%; 
+            animation-delay: 15s;
+            color: #96d4f0;
+        }
+        .icon:nth-child(7) { 
+            left: -100px; 
+            top: 15%; 
+            animation-delay: 18s;
+            color: #ff6b9d;
+        }
+        .icon:nth-child(8) { 
+            left: -100px; 
+            top: 30%; 
+            animation-delay: 2s;
+            color: #5eb3d6;
+        }
+        .icon:nth-child(9) { 
+            left: -100px; 
+            top: 45%; 
+            animation-delay: 5s;
+            color: #ff8fab;
+        }
+        .icon:nth-child(10) { 
+            left: -100px; 
+            top: 60%; 
+            animation-delay: 8s;
+            color: #7bc8e8;
+        }
+        .icon:nth-child(11) { 
+            left: -100px; 
+            top: 75%; 
+            animation-delay: 11s;
+            color: #ffa5c3;
+        }
+        .icon:nth-child(12) { 
+            left: -100px; 
+            top: 90%; 
+            animation-delay: 14s;
+            color: #96d4f0;
+        }
+
+        @keyframes flyAcross {
+            0% {
+                left: -100px;
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+            100% {
+                left: calc(100% + 100px);
+                transform: translateY(0px) rotate(360deg);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9ad5 0%, #87ceeb 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(255, 107, 157, 0.4);
+            }
+        }
+
+        h1 {
+            color: #ff6b9d;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #5eb3d6;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            color: #888;
+            font-size: 1em;
+        }
+
+        /* Sections */
+        section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: #ff6b9d;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #b3d9ff;
+            padding-bottom: 10px;
+        }
+
+        .about-content {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #ffd6e8 0%, #d4ecff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        .skill-card h3 {
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Projects */
+        .project-card {
+            background: linear-gradient(135deg, #fff0f7 0%, #e6f7ff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateX(5px);
+        }
+
+        .project-card h3 {
+            color: #5eb3d6;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact */
+        .contact-info {
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .contact-info a {
+            color: #ff6b9d;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #5eb3d6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Programming Language Icons -->
+    <div class="floating-icons">
+        <!-- HTML5 Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#ff6b9d">
+                <path d="M12 17.56l-5.38-1.49.86-9.63h9.04l.86 9.63L12 17.56M4.07 3h15.86L18.5 19.2 12 21 5.5 19.2 4.07 3m5.5 7.5h5.86l-.34 3.8-2.59.72-2.59-.72-.17-1.92h-1.27l.27 3.05 4.76 1.32h.06v-.03l4.7-1.3.65-7.27H7.1l.26 2.35h7.23l-.26 2z"/>
+            </svg>
+        </div>
+        
+        <!-- CSS3 Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#5eb3d6">
+                <path d="M4.19 3h15.62L18.5 19.2 12 21l-6.5-1.8L4.19 3m7.81 13.2l4.7-1.3.65-7.27H7.65l-.26-2.35h9.22l.26-2.35H6.13l.74 8.3 5.13 1.42v-.03l-.03.01v.03l-2.59-.72-.17-1.92H7.94l.27 3.05L12 17.56l4.76-1.32-.34-3.8H8.58l.26 2.76 2.59.72.57-.16z"/>
+            </svg>
+        </div>
+        
+        <!-- JavaScript Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#ff8fab">
+                <path d="M3 3h18v18H3V3m4.73 15.04c.4.85 1.19 1.55 2.54 1.55 1.5 0 2.53-.8 2.53-2.55v-5.78h-1.7V17c0 .86-.35 1.08-.9 1.08-.58 0-.82-.4-1.09-.87l-1.38.83m5.98-.18c.5.98 1.51 1.73 3.09 1.73 1.6 0 2.8-.83 2.8-2.36 0-1.41-.81-2.04-2.25-2.66l-.42-.18c-.73-.31-1.04-.52-1.04-1.02 0-.41.31-.73.81-.73.48 0 .8.21 1.09.73l1.31-.87c-.55-.96-1.33-1.33-2.4-1.33-1.51 0-2.48.96-2.48 2.23 0 1.38.81 2.03 2.03 2.55l.42.18c.78.34 1.24.55 1.24 1.13 0 .48-.45.83-1.15.83-.83 0-1.31-.43-1.67-1.03l-1.38.8z"/>
+            </svg>
+        </div>
+        
+        <!-- Python Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#7bc8e8">
+                <path d="M9.585 11.692h4.328s2.432.039 2.432-2.35V5.391S16.714 3 11.936 3C7.362 3 7.647 4.983 7.647 4.983l.006 2.055h4.363v.617H5.92s-2.927-.332-2.927 4.282 2.555 4.45 2.555 4.45h1.524v-2.141s-.083-2.554 2.513-2.554zm-.056-5.74a.784.784 0 1 1 0-1.57.784.784 0 1 1 0 1.57z"/>
+                <path d="M18.452 7.532h-1.524v2.141s.083 2.554-2.513 2.554h-4.328s-2.432-.04-2.432 2.35v3.951s-.369 2.391 4.409 2.391c4.573 0 4.288-1.983 4.288-1.983l-.006-2.054h-4.363v-.617h6.097s2.927.332 2.927-4.282-2.555-4.451-2.555-4.451zm-3.981 10.436a.784.784 0 1 1 0 1.57.784.784 0 1 1 0-1.57z"/>
+            </svg>
+        </div>
+        
+        <!-- Java Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#ffa5c3">
+                <path d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149M8.276 15.933s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218M13.116 11.475c1.158 1.333-.304 2.533-.304 2.533s2.939-1.518 1.589-3.418c-1.261-1.772-2.228-2.652 3.007-5.688 0-.001-8.216 2.051-4.292 6.573M19.33 20.504s.679.559-.747.991c-2.712.822-11.288 1.069-13.669.033-.856-.373.75-.89 1.254-.998.527-.114.828-.093.828-.093-.953-.671-6.156 1.317-2.643 1.887 9.58 1.553 17.462-.7 14.977-1.82M9.292 13.21s-4.362 1.036-1.544 1.412c1.189.159 3.561.123 5.77-.062 1.806-.152 3.618-.477 3.618-.477s-.637.272-1.098.587c-4.429 1.165-12.986.623-10.522-.568 2.082-1.006 3.776-.892 3.776-.892M17.116 17.584c4.503-2.34 2.421-4.589.968-4.285-.355.074-.515.138-.515.138s.132-.207.385-.297c2.875-1.011 5.086 2.981-.928 4.562 0-.001.07-.062.09-.118M14.401 0s2.494 2.494-2.365 6.33c-3.896 3.077-.888 4.832-.001 6.836-2.274-2.053-3.943-3.858-2.824-5.539 1.644-2.469 6.197-3.665 5.19-7.627M9.734 23.924c4.322.277 10.959-.153 11.116-2.198 0 0-.302.775-3.572 1.391-3.688.694-8.239.613-10.937.168 0-.001.553.457 3.393.639"/>
+            </svg>
+        </div>
+        
+        <!-- C++ Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#96d4f0">
+                <path d="M10.5 15.97l.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96C1.56 15.77 1 14.16 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 8.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M13.5 7.5h1.29l.25-1.5h1.5l-.25 1.5H18v1.5h-1.51l-.25 1.5h1.26v1.5h-1.55l-.25 1.5h-1.5l.25-1.5h-1.29l-.25 1.5H11.4l.25-1.5H10v-1.5h1.77l.24-1.5H10.5V7.5h1.76l.26-1.5h1.5zM15.04 10.5h-1.29l-.25 1.5h1.29zM19.5 7.5H21l.25-1.5h1.5L22.5 7.5H24v1.5h-1.51l-.25 1.5h1.26v1.5h-1.55l-.25 1.5h-1.5l.25-1.5h-1.29l-.25 1.5h-1.5l.25-1.5H16v-1.5h1.77l.24-1.5H16.5V7.5h1.76l.26-1.5h1.5zM21.04 10.5h-1.29l-.25 1.5h1.29z"/>
+            </svg>
+        </div>
+        
+        <!-- React Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#ff6b9d">
+                <path d="M12 10.11c1.03 0 1.87.84 1.87 1.89 0 1-.84 1.85-1.87 1.85S10.13 13 10.13 12c0-1.05.84-1.89 1.87-1.89M7.37 20c.63.38 2.01-.2 3.6-1.7-.52-.59-1.03-1.23-1.51-1.9a22.7 22.7 0 0 1-2.4-.36c-.51 2.14-.32 3.61.31 3.96m.71-5.74l-.29-.51c-.11.29-.22.58-.29.86.27.06.57.11.88.16l-.3-.51m6.54-.76l.81-1.5-.81-1.5c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47M12 6.78c-.19.22-.39.45-.59.72h1.18c-.2-.27-.4-.5-.59-.72m0 10.44c.19-.22.39-.45.59-.72h-1.18c.2.27.4.5.59.72M16.62 4c-.62-.38-2 .2-3.59 1.7.52.59 1.03 1.23 1.51 1.9.82.08 1.63.2 2.4.36.51-2.14.32-3.61-.32-3.96m-.7 5.74l.29.51c.11-.29.22-.58.29-.86-.27-.06-.57-.11-.88-.16l.3.51m1.45-7.05c1.47.84 1.63 3.05 1.01 5.63 2.54.75 4.37 1.99 4.37 3.68s-1.83 2.93-4.37 3.68c.62 2.58.46 4.79-1.01 5.63-1.46.84-3.45-.12-5.37-1.95-1.92 1.83-3.91 2.79-5.38 1.95-1.46-.84-1.62-3.05-1-5.63-2.54-.75-4.37-1.99-4.37-3.68s1.83-2.93 4.37-3.68c-.62-2.58-.46-4.79 1-5.63 1.47-.84 3.46.12 5.38 1.95 1.92-1.83 3.91-2.79 5.37-1.95M17.08 12c.34.75.64 1.5.89 2.26 2.1-.63 3.28-1.53 3.28-2.26s-1.18-1.63-3.28-2.26c-.25.76-.55 1.51-.89 2.26M6.92 12c-.34-.75-.64-1.5-.89-2.26-2.1.63-3.28 1.53-3.28 2.26s1.18 1.63 3.28 2.26c.25-.76.55-1.51.89-2.26m9 2.26l-.3.51c.31-.05.61-.1.88-.16-.07-.28-.18-.57-.29-.86l-.29.51m-2.89 4.04c1.59 1.5 2.97 2.08 3.59 1.7.64-.35.83-1.82.32-3.96-.77.16-1.58.28-2.4.36-.48.67-.99 1.31-1.51 1.9M8.08 9.74l.3-.51c-.31.05-.61.1-.88.16.07.28.18.57.29.86l.29-.51m2.89-4.04C9.38 4.2 8 3.62 7.37 4c-.63.35-.82 1.82-.31 3.96a22.7 22.7 0 0 1 2.4-.36c.48-.67.99-1.31 1.51-1.9z"/>
+            </svg>
+        </div>
+        
+        <!-- Node.js Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#5eb3d6">
+                <path d="M11.998 0c-.31 0-.631.072-.909.214L2.571 5.041a1.818 1.818 0 0 0-.909 1.575v10.777c0 .649.349 1.248.909 1.574l8.518 4.828c.279.142.599.205.909.205.31 0 .631-.063.909-.205l8.518-4.828a1.818 1.818 0 0 0 .909-1.574V6.616c0-.649-.349-1.248-.909-1.575L12.907.214A1.818 1.818 0 0 0 11.998 0M8.935 11.81c0-1.447 1.178-2.625 2.625-2.625.551 0 1.063.17 1.487.459l-.001.862a1.77 1.77 0 0 0-1.046-.344c-.983 0-1.78.797-1.78 1.78 0 .983.797 1.78 1.78 1.78.361 0 .697-.115.97-.311v.862a2.615 2.615 0 0 1-1.41.424c-1.447 0-2.625-1.178-2.625-2.625m6.098 2.404V9.386h2.51v.845h-1.67v1.288h1.527v.845h-1.527v1.851z"/>
+            </svg>
+        </div>
+        
+        <!-- Git Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#ff8fab">
+                <path d="M21.62 11.108l-8.731-8.729a1.292 1.292 0 0 0-1.823 0L9.257 4.19l2.299 2.3a1.532 1.532 0 0 1 1.939 1.95l2.214 2.217a1.53 1.53 0 0 1 1.583 2.531c-.599.6-1.567.6-2.166 0a1.536 1.536 0 0 1-.337-1.662l-2.074-2.063V14.9c.146.071.286.169.407.29a1.537 1.537 0 0 1 0 2.166 1.536 1.536 0 0 1-2.174 0 1.528 1.528 0 0 1 0-2.164c.152-.15.322-.264.504-.339v-5.49a1.529 1.529 0 0 1-.83-2.008l-2.26-2.271-5.987 5.982c-.5.504-.5 1.32 0 1.824l8.731 8.729a1.286 1.286 0 0 0 1.821 0l8.69-8.689a1.284 1.284 0 0 0 .003-1.822"/>
+            </svg>
+        </div>
+        
+        <!-- PHP Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#7bc8e8">
+                <path d="M7.01 10.49c-.53 0-.91.13-1.14.39-.23.26-.35.69-.35 1.28 0 .6.12 1.02.35 1.28.23.25.61.38 1.14.38h.85l.51-3.33zm2.68 7.19l-.45-2.24h-1.6l-.68 2.24H4.91L6.67 6.46h4.03c1.02 0 1.81.24 2.37.71.56.47.85 1.16.85 2.07 0 .48-.07.94-.21 1.38-.14.44-.35.83-.62 1.17-.27.34-.6.63-1 .87-.4.24-.84.41-1.33.52l1.09 3.51H9.69m13.36-10.22l-.45 2.24h-2.09c-.53 0-.91.13-1.14.39-.23.26-.35.69-.35 1.28 0 .6.12 1.02.35 1.28.23.25.61.38 1.14.38h1.11l.76-3.33h2.15l-1.76 10.22h-2.15l.68-3.19h-1.6c-1.02 0-1.81-.24-2.37-.71s-.85-1.16-.85-2.07c0-.48.07-.94.21-1.38.14-.44.35-.83.62-1.17.27-.34.6-.63 1-.87.4-.24.84-.41 1.33-.52h2.41m-7.7 10.22l1.76-10.22h-2.15l-1.76 10.22z"/>
+            </svg>
+        </div>
+        
+        <!-- SQL/Database Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#ffa5c3">
+                <path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4z"/>
+            </svg>
+        </div>
+        
+        <!-- TypeScript Logo -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="#96d4f0">
+                <path d="M3 3h18v18H3V3m10.71 14.86c.5.98 1.51 1.73 3.09 1.73 1.6 0 2.8-.83 2.8-2.36 0-1.41-.81-2.04-2.25-2.66l-.42-.18c-.73-.31-1.04-.52-1.04-1.02 0-.41.31-.73.81-.73.48 0 .8.21 1.09.73l1.31-.87c-.55-.96-1.33-1.33-2.4-1.33-1.51 0-2.48.96-2.48 2.23 0 1.38.81 2.03 2.03 2.55l.42.18c.78.34 1.24.55 1.24 1.13 0 .48-.45.83-1.15.83-.83 0-1.31-.43-1.67-1.03l-1.38.8M13 11.25H8v1.5h1.5V20h1.75v-7.25H13z"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="profile-img">AH</div>
+            <h1>Alziya Hyder</h1>
+            <p class="subtitle">BCA 3rd Year Student</p>
+            <p class="tagline">Passionate Learner | Aspiring Developer</p>
+        </header>
+
+        <!-- About Section -->
+        <section>
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Hello! I'm Alziya Hyder, a dedicated BCA student in my third year, passionate about computer science and technology. I love exploring new programming languages, building creative projects, and solving complex problems. My goal is to become a skilled developer and contribute to innovative solutions in the tech world.</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section>
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>HTML/CSS</h3>
+                    <p>⭐⭐⭐⭐</p>
+                </div>
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>⭐⭐⭐⭐</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Python</h3>
+                    <p>⭐⭐⭐⭐</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Java</h3>
+                    <p>⭐⭐⭐</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Database</h3>
+                    <p>⭐⭐⭐</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Problem Solving</h3>
+                    <p>⭐⭐⭐⭐</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section>
+            <h2>Projects</h2>
+            <div class="project-card">
+                <h3>🌸 Personal Portfolio Website</h3>
+                <p>A beautiful and responsive portfolio website showcasing my skills and projects using HTML, CSS, and JavaScript.</p>
+            </div>
+            <div class="project-card">
+                <h3>📚 Library Management System</h3>
+                <p>A comprehensive system for managing library operations including book cataloging, member management, and issue/return tracking.</p>
+            </div>
+            <div class="project-card">
+                <h3>🎮 Interactive Game</h3>
+                <p>A fun browser-based game developed using JavaScript, featuring engaging gameplay and smooth animations.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section>
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <p>Feel free to reach out to me!</p>
+                <p>
+                    <a href="mailto:alziya.hyder@example.com">📧 Email</a>
+                    <a href="#">💼 LinkedIn</a>
+                    <a href="#">💻 GitHub</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 Alziya Hyder | Made with 💖 and Code</p>
+        </footer>
+    </div>
+</body>
+</html>
